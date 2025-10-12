@@ -22,6 +22,9 @@ on:
       - "!.coveragerc"
       - "!.gitignore"
 
+permissions:
+  contents: read
+
 jobs:
   test-cli-gpu:
     name: "Run Tests on GPU Runners"
@@ -35,14 +38,14 @@ jobs:
 
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check Nvidia
         run: |
           nvidia-smi
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: 3.12
 
@@ -61,7 +64,7 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
           TEST_E2E: true
-          TEST_E2E_COMFY_INSTALL_FLAGS: --nvidia --cuda-version 12.4
+          TEST_E2E_COMFY_INSTALL_FLAGS: --nvidia --cuda-version 12.6
           TEST_E2E_COMFY_LAUNCH_FLAGS_EXTRA: ""
         run: |
           pytest tests/e2e

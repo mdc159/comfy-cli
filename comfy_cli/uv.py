@@ -65,7 +65,7 @@ def parse_req_file(rf: PathLike, skips: Optional[list[str]] = None):
 
 class DependencyCompiler:
     rocmPytorchUrl = "https://download.pytorch.org/whl/rocm6.1"
-    nvidiaPytorchUrl = "https://download.pytorch.org/whl/cu121"
+    nvidiaPytorchUrl = "https://download.pytorch.org/whl/cu126"
 
     overrideGpu = dedent(
         """
@@ -405,9 +405,6 @@ class DependencyCompiler:
                 f.write(DependencyCompiler.overrideGpu.format(gpu=self.gpu, gpuUrl=self.gpuUrl))
                 f.write("\n\n")
 
-                f.write("numpy<2\n")
-                f.write("\n\n")
-
         completed = DependencyCompiler.Compile(
             cwd=self.cwd,
             reqFiles=self.reqFilesCore,
@@ -460,7 +457,7 @@ class DependencyCompiler:
         headless is more suitable for comfy than the gui version, so remove gui if
         headless is present. TODO: add support for contrib pkgs. see: https://github.com/opencv/opencv-python"""
 
-        with open(self.out, "r") as f:
+        with open(self.out) as f:
             lines = f.readlines()
 
         guiFound, headlessFound = False, False

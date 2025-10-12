@@ -6,6 +6,9 @@ on:
     paths:
       - comfy_cli/**
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: windows-latest
@@ -14,7 +17,7 @@ jobs:
 
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -29,8 +32,5 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest
           pip install -e .
-          comfy --skip-prompt --workspace ./ComfyUI install --fast-deps --nvidia --cuda-version 12.4 --skip-manager
-          comfy --workspace ./ComfyUI standalone  --platform windows --proc x86_64
-          ls
-          comfy standalone --rehydrate --platform windows --proc x86_64
-          ./python/python.exe ComfyUI/main.py --cpu --quick-test-for-ci
+          comfy --skip-prompt --workspace ./ComfyUI install --fast-deps --nvidia --cuda-version 12.6 --skip-manager
+          comfy --here launch -- --cpu --quick-test-for-ci
